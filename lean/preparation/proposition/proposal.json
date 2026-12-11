@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider $C(x^2+x^3)=x^2(1+C(x))$ for $C=\\sum_{m\\ge1}c_mx^m\\in\\mathbb Q[[x]]$ with $C(0)=0$. There is exactly one solution with $c_1=c_2=1$. It lies in $\\mathbb Z[[x]]$, and for every $n>1$ one has $c_{2n-1}\\equiv0\\pmod2$ and $c_{3n-1}\\equiv0\\pmod3$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\nopen PowerSeries\n\n-- Formal composition f(g) (note.tex, Sec. 1: composition is formal and every inner\n-- series g satisfies g(0) = 0): [x^n] f(g) = Σ_{k ≤ n} [x^k]f · [x^n] g^k.\nnoncomputable def comp (f g : PowerSeries ℚ) : PowerSeries ℚ :=\n  PowerSeries.mk fun n => ∑ k ∈ Finset.range (n + 1), coeff k f * coeff n (g ^ k)\n\n-- Equation (eq:C): C(x^2 + x^3) = x^2 (1 + C(x)).\ndef EqC (f : PowerSeries ℚ) : Prop := comp f (X ^ 2 + X ^ 3) = X ^ 2 * (1 + f)\n\n-- Seeded normalization C(0) = 0, c_1 = c_2 = 1.\ndef Seeded (f : PowerSeries ℚ) : Prop := coeff 0 f = 0 ∧ coeff 1 f = 1 ∧ coeff 2 f = 1\n\n-- Theorem thm:C.\ndef wishpool_target_prop : Prop :=\n  (∃! f : PowerSeries ℚ, Seeded f ∧ EqC f) ∧\n  ∀ f : PowerSeries ℚ, Seeded f → EqC f →\n    (∀ n : ℕ, ∃ z : ℤ, coeff n f = (z : ℚ)) ∧\n    (∀ n : ℕ, 1 < n →\n      (∃ z : ℤ, coeff (2 * n - 1) f = 2 * (z : ℚ)) ∧\n      (∃ z : ℤ, coeff (3 * n - 1) f = 3 * (z : ℚ)))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-bc3e51008eb3e9c1a0ff38289fd11befdf905cba",
+  "reading": {
+    "en": {
+      "contribution": "The equation yields a triangular recurrence: for every index from 3 on, the coefficient of that index is a sum, over the earlier indices from 2 up to the integer part of half of the sum of the index and two, of the earlier coefficient multiplied by the binomial coefficient whose upper entry is the earlier index and whose lower entry is the index plus two minus twice the earlier index. This gives existence, uniqueness and integrality. Lucas-type vanishing of binomial coefficients modulo the primes 2 and 3, namely when the residue of the lower entry modulo the prime exceeds the residue of the upper entry, then gives the two congruences by binomial descent.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. The conjectures are due to Paul D. Hanna (OEIS A389472 COMMENTS).",
+      "motivation": "These are the two conjectures in the COMMENTS of Hanna's A389472. The seed, namely the second coefficient being 1, is essential, because the equation leaves the second coefficient free. The coefficients begin 1, 1, 2, 3, 6, 9, 14, and so on. Stronger moduli fail: the third coefficient, 2, is not divisible by 4, and the fifth coefficient, 6, is not divisible by 9.",
+      "statement": "Consider $C(x^2+x^3)=x^2(1+C(x))$ for $C=\\sum_{m\\ge1}c_mx^m\\in\\mathbb Q[[x]]$ with $C(0)=0$. There is exactly one solution with $c_1=c_2=1$. It lies in $\\mathbb Z[[x]]$, and for every $n>1$ one has $c_{2n-1}\\equiv0\\pmod2$ and $c_{3n-1}\\equiv0\\pmod3$.",
+      "title": "A389472: unique seeded solution, integrality, and congruences modulo 2 and 3"
+    },
+    "zh": {
+      "contribution": "由方程得到三角递推:对每个不小于 3 的下标,该下标处的系数等于对较小下标求和,较小下标从 2 取到该下标与 2 之和的一半的整数部分,每一项为较小下标处的系数乘以一个二项式系数,其上指标为该较小下标,下指标为原下标加 2 再减去较小下标的两倍。由此得到存在性、唯一性与整性。再利用 Lucas 型的二项式系数消失性质:对素数 2 与 3,当下指标模该素数的余数大于上指标模该素数的余数时,二项式系数模该素数为零;通过二项式下降得到两个同余。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明。猜想由 Paul D. Hanna 提出(OEIS A389472 COMMENTS)。",
+      "motivation": "这是 Hanna 的 A389472 的 COMMENTS 中的两个猜想。种子,即第二个系数等于 1,是必要的,因为方程不确定第二个系数。系数依次为 1、1、2、3、6、9、14,……。更强的模数不成立:第三个系数 2 不能被 4 整除,第五个系数 6 不能被 9 整除。",
+      "statement": "考虑方程 $C(x^2+x^3)=x^2(1+C(x))$,其中 $C=\\sum_{m\\ge1}c_mx^m\\in\\mathbb Q[[x]]$,$C(0)=0$。满足 $c_1=c_2=1$ 的解恰有一个。它属于 $\\mathbb Z[[x]]$,并且对每个 $n>1$ 有 $c_{2n-1}\\equiv0\\pmod2$ 与 $c_{3n-1}\\equiv0\\pmod3$。",
+      "title": "A389472:唯一的带种子解、整性,以及模 2 与模 3 的同余"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-062529-DF49-A389472UniqueSeededSolutionIntegralityAndCongruencesModulo2And3",
+  "review_scope": {
+    "boundary_cases": "$n=1$ is excluded, since $c_1=c_2=1$. Stronger moduli fail: $c_3=2$ is not divisible by 4, and $c_5=6$ is not divisible by 9. The seed $c_2=1$ is essential, because (C) leaves $c_2$ free.",
+    "correspondence": {
+      "conclusion": "Existence and uniqueness. $C\\in\\mathbb Z[[x]]$. $c_{2n-1}\\equiv0\\pmod2$ and $c_{3n-1}\\equiv0\\pmod3$ for every $n>1$.",
+      "correspondence": "`Seeded` imposes C(0)=0 and c_1=c_2=1, and EqC is (eq:C) with inner series X^2+X^3, which has zero constant term. The statement gives `∃!`, integrality, and 2 ∣ c_{2n-1} and 3 ∣ c_{3n-1} for 1<n. The ℕ subtraction is harmless because 2n-1 ≥ 3 there. I checked the recurrence by hand (c_3=2, c_4=3, c_5=6, c_6=9, c_7=14), and it agrees with the stated values and the congruences, so the encoding is neither vacuous nor different from Theorem thm:C.",
+      "definitions": "Equation (C): $C(x^2+x^3)=x^2(1+C(x))$ for $C=\\sum_{m\\ge1}c_mx^m\\in\\mathbb Q[[x]]$, with formal composition as in c1.",
+      "hypotheses": "$C(0)=0$, $c_1=1$, $c_2=1$, equation (C).",
+      "reviewer": "site-review-YxK-eeRKyfj8ehZo1aieGy9SXLfkVGZTkTpy8lMEO7Q",
+      "scope": "Original curated target direct-99891faceac5337131c797ac / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Consider $C(x^2+x^3)=x^2(1+C(x))$ for $C=\\sum_{m\\ge1}c_mx^m\\in\\mathbb Q[[x]]$ with $C(0)=0$. There is exactly one solution with $c_1=c_2=1$. It lies in $\\mathbb Z[[x]]$, and for every $n>1$ one has $c_{2n-1}\\equiv0\\pmod2$ and $c_{3n-1}\\equiv0\\pmod3$."
+    },
+    "dependencies": "The recurrence $c_m=\\sum_{k=2}^{\\lfloor(m+2)/2\\rfloor}c_k\\binom{k}{m+2-2k}$ for $m\\ge3$, and Lucas-type vanishing of $\\binom kj$ mod $p$ when $j\\bmod p>k\\bmod p$ ($p=2,3$).",
+    "domains": "$C\\in\\mathbb Q[[x]]$; $n\\in\\mathbb N$.",
+    "nonvacuity": "The solution exists. Its coefficients are $1,1,2,3,6,9,14,\\dots$ (OEIS A389472), e.g. $c_3=2$ and $c_5=6$.",
+    "preparer": "site-publication-bc3e51008eb3e9c1a0ff38289fd11befdf905cba",
+    "reviewer": "site-review-YxK-eeRKyfj8ehZo1aieGy9SXLfkVGZTkTpy8lMEO7Q",
+    "source_sha256": "6777d7e8cff3c3c0f18539bcf6da59ce487a02e066dc7772907b9bcb7e56ab1a",
+    "target_digest": "33e905215815be17cec26ff5570a3ae2508006cf22d716cc8854334a765a8aed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 209–214, 65",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The conjectures are due to Paul D. Hanna (OEIS A389472 COMMENTS).",
+    "revision": "bc3e51008eb3e9c1a0ff38289fd11befdf905cba",
+    "sha256": "6777d7e8cff3c3c0f18539bcf6da59ce487a02e066dc7772907b9bcb7e56ab1a"
+  },
+  "source_digest": "6777d7e8cff3c3c0f18539bcf6da59ce487a02e066dc7772907b9bcb7e56ab1a",
+  "sources": {
+    "README.md": {
+      "sha256": "6777d7e8cff3c3c0f18539bcf6da59ce487a02e066dc7772907b9bcb7e56ab1a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n-- Formal composition f(g) (note.tex, Sec. 1: composition is formal and every inner\n-- series g satisfies g(0) = 0): [x^n] f(g) = Σ_{k ≤ n} [x^k]f · [x^n] g^k.\nnoncomputable def comp (f g : PowerSeries ℚ) : PowerSeries ℚ :=\n  PowerSeries.mk fun n => ∑ k ∈ Finset.range (n + 1), coeff k f * coeff n (g ^ k)\n\n-- Equation (eq:C): C(x^2 + x^3) = x^2 (1 + C(x)).\ndef EqC (f : PowerSeries ℚ) : Prop := comp f (X ^ 2 + X ^ 3) = X ^ 2 * (1 + f)\n\n-- Seeded normalization C(0) = 0, c_1 = c_2 = 1.\ndef Seeded (f : PowerSeries ℚ) : Prop := coeff 0 f = 0 ∧ coeff 1 f = 1 ∧ coeff 2 f = 1\n\n-- Theorem thm:C.\ndef wishpool_target_prop : Prop :=\n  (∃! f : PowerSeries ℚ, Seeded f ∧ EqC f) ∧\n  ∀ f : PowerSeries ℚ, Seeded f → EqC f →\n    (∀ n : ℕ, ∃ z : ℤ, coeff n f = (z : ℚ)) ∧\n    (∀ n : ℕ, 1 < n →\n      (∃ z : ℤ, coeff (2 * n - 1) f = 2 * (z : ℚ)) ∧\n      (∃ z : ℤ, coeff (3 * n - 1) f = 3 * (z : ℚ)))\n",
+    "state": "preparing",
+    "target_digest": "33e905215815be17cec26ff5570a3ae2508006cf22d716cc8854334a765a8aed"
+  },
+  "target_id": "proposition"
+}
